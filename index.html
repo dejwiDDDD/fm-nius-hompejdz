@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>News Homepage</title>
+
+  <style>
+
+    @font-face{
+      font-family:"Inter";
+      src:url("./assets/fonts/static/Inter-Regular.ttf");
+    }
+
+    @font-face{
+      font-family:"InterBold";
+      src:url("./assets/fonts/static/Inter-Bold.ttf");
+    }
+
+    @font-face{
+      font-family:"InterExtra";
+      src:url("./assets/fonts/static/Inter-ExtraBold.ttf");
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --soft-orange:hsl(35, 77%, 62%);
+      --soft-red:hsl(5, 85%, 63%);
+      --off-white:hsl(36, 100%, 99%);
+      --grayish-blue:hsl(233, 8%, 79%);
+      --dark-grayish:hsl(236, 13%, 42%);
+      --very-dark:hsl(240, 100%, 5%);
+    }
+
+    body{
+      font-family:"Inter";
+      background:var(--off-white);
+      color:var(--very-dark);
+      padding:90px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1150px;
+      margin:auto;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:55px;
+    }
+
+    .logo{
+      width:65px;
+    }
+
+    .navlinks{
+      display:flex;
+      gap:38px;
+      list-style:none;
+    }
+
+    .navlinks a{
+      text-decoration:none;
+      color:var(--dark-grayish);
+      transition:0.2s;
+      font-size:15px;
+    }
+
+    .navlinks a:hover{
+      color:var(--soft-red);
+    }
+
+    .maingrid{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:30px;
+      margin-bottom:70px;
+    }
+
+    .heroimg{
+      width:100%;
+      display:block;
+      margin-bottom:30px;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .hero-content h1{
+      font-family:"InterExtra";
+      font-size:4rem;
+      line-height:1;
+    }
+
+    .hero-text{
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .hero-text p{
+      color:var(--dark-grayish);
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .hero-text button{
+      width:190px;
+      border:none;
+      background:var(--soft-red);
+      color:white;
+      padding:16px;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      font-family:"InterBold";
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .hero-text button:hover{
+      background:var(--very-dark);
+    }
+
+    .sidebar{
+      background:var(--very-dark);
+      padding:32px 25px;
+    }
+
+    .sidebar h2{
+      color:var(--soft-orange);
+      font-size:2.5rem;
+      margin-bottom:35px;
+      font-family:"InterBold";
+    }
+
+    .newsbox{
+      padding-bottom:30px;
+      margin-bottom:30px;
+      border-bottom:1px solid hsl(236, 13%, 25%);
+    }
+
+    .newsbox:last-child{
+      border-bottom:none;
+      margin-bottom:0;
+      padding-bottom:0;
+    }
+
+    .newsbox h3{
+      color:white;
+      margin-bottom:12px;
+      font-size:1.2rem;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .newsbox h3:hover{
+      color:var(--soft-orange);
+    }
+
+    .newsbox p{
+      color:var(--grayish-blue);
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .bottomgrid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .card{
+      display:flex;
+      gap:22px;
+    }
+
+    .card img{
+      width:110px;
+      object-fit:cover;
+    }
+
+    .cardtext span{
+      color:var(--soft-red);
+      font-size:2rem;
+      font-family:"InterBold";
+      display:block;
+      margin-bottom:12px;
+    }
+
+    .cardtext h4{
+      margin-bottom:12px;
+      font-family:"InterExtra";
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .cardtext h4:hover{
+      color:var(--soft-red);
+    }
+
+    .cardtext p{
+      color:var(--dark-grayish);
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .mobilemenu{
+      display:none;
+      width:40px;
+      cursor:pointer;
+    }
+
+    @media(max-width:900px){
+
+      body{
+        padding:30px 16px 80px;
+      }
+
+      .navlinks{
+        display:none;
+      }
+
+      .mobilemenu{
+        display:block;
+      }
+
+      .maingrid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content h1{
+        font-size:3rem;
+      }
+
+      .bottomgrid{
+        grid-template-columns:1fr;
+      }
+
+      .card{
+        align-items:flex-start;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <nav class="navbar">
+
+      <img
+        src="./assets/images/logo.svg"
+        alt="logo"
+        class="logo"
+      >
+
+      <ul class="navlinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">New</a></li>
+        <li><a href="#">Popular</a></li>
+        <li><a href="#">Trending</a></li>
+        <li><a href="#">Categories</a></li>
+      </ul>
+
+      <img
+        src="./assets/images/icon-menu.svg"
+        alt="menu"
+        class="mobilemenu"
+      >
+
+    </nav>
+
+    <section class="maingrid">
+
+      <div class="leftside">
+
+        <picture>
+
+          <source
+            media="(max-width:900px)"
+            srcset="./assets/images/image-web-3-mobile.jpg"
+          >
+
+          <img
+            src="./assets/images/image-web-3-desktop.jpg"
+            alt="web3"
+            class="heroimg"
+          >
+
+        </picture>
+
+        <div class="hero-content">
+
+          <h1>
+            The Bright Future of Web 3.0?
+          </h1>
+
+          <div class="hero-text">
+
+            <p>
+              We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people. But is it really fulfilling its promise?
+            </p>
+
+            <button>
+              Read More
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <aside class="sidebar">
+
+        <h2>New</h2>
+
+        <div class="newsbox">
+
+          <h3>
+            Hydrogen VS Electric Cars
+          </h3>
+
+          <p>
+            Will hydrogen-fueled cars ever catch up to EVs?
+          </p>
+
+        </div>
+
+        <div class="newsbox">
+
+          <h3>
+            The Downsides of AI Artistry
+          </h3>
+
+          <p>
+            What are the possible adverse effects of on-demand AI image generation?
+          </p>
+
+        </div>
+
+        <div class="newsbox">
+
+          <h3>
+            Is VC Funding Drying Up?
+          </h3>
+
+          <p>
+            Private funding by VC firms is down 50% YOY. We take a look at what that means.
+          </p>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+    <section class="bottomgrid">
+
+      <article class="card">
+
+        <img
+          src="./assets/images/image-retro-pcs.jpg"
+          alt="retro pcs"
+        >
+
+        <div class="cardtext">
+
+          <span>01</span>
+
+          <h4>
+            Reviving Retro PCs
+          </h4>
+
+          <p>
+            What happens when old PCs are given modern upgrades?
+          </p>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <img
+          src="./assets/images/image-top-laptops.jpg"
+          alt="laptops"
+        >
+
+        <div class="cardtext">
+
+          <span>02</span>
+
+          <h4>
+            Top 10 Laptops of 2022
+          </h4>
+
+          <p>
+            Our best picks for various needs and budgets.
+          </p>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <img
+          src="./assets/images/image-gaming-growth.jpg"
+          alt="gaming"
+        >
+
+        <div class="cardtext">
+
+          <span>03</span>
+
+          <h4>
+            The Growth of Gaming
+          </h4>
+
+          <p>
+            How the pandemic has sparked fresh opportunities.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
